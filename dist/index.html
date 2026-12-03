@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tulio Neivar // Creative Developer & 3D Designer</title>
+  <meta name="description" content="Tulio Neivar — creative developer crafting immersive, high-performance web experiences with WebGL, Three.js and motion design." />
+  <meta name="author" content="Tulio Neivar" />
+  <meta name="theme-color" content="#07161a" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Tulio Neivar // Creative Developer & 3D Designer" />
+  <meta property="og:description" content="Immersive, high-performance web experiences with WebGL, Three.js and motion design." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="/assets/index-BIyAUtPy.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/gsap-DdEiTQuA.js">
+  <link rel="modulepreload" crossorigin href="/assets/three-BKyB-MAI.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-cYIPoeg7.css">
+</head>
+<body>
+  <!-- Loader -->
+  <div class="loader" id="loader">
+    <div class="loader__row">
+      <span class="mono dim">[Please wait]</span>
+      <div class="loader__right">
+        <svg class="spin" viewBox="0 0 16 16" width="22" height="22" fill="currentColor" aria-hidden="true">
+          <path d="M8 16a8 8 0 0 1-3.6-15.1l.7 1.3A6.5 6.5 0 1 0 10.9 2.2l.7-1.3A8 8 0 0 1 8 16z" />
+        </svg>
+        <span class="loader__label">Loading 3D experience</span>
+      </div>
+    </div>
+    <div class="loader__bar" id="loader-bar" aria-hidden="true"></div>
+    <div class="loader__pct mono dim" id="loader-pct">000%</div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <button class="nav__logo random-hover" id="nav-logo" aria-label="Back to start">
+      <span class="logo-mark">TN</span>
+      <span class="sr-only">Tulio Neivar</span>
+    </button>
+    <div class="nav__links">
+      <button class="random-hover" id="nav-works">(Works)</button>
+      <button class="random-hover" id="nav-manifesto">(Manifesto)</button>
+      <button class="random-hover" id="nav-contact">(Contact)</button>
+    </div>
+  </nav>
+
+  <!-- WebGL canvas -->
+  <canvas id="webgl" aria-hidden="true"></canvas>
+
+  <!-- Per-scene UI (rendered from src/content.js) -->
+  <main id="ui-layer" class="ui-layer"></main>
+
+  <!-- Manifesto gate ring -->
+  <div class="gate" id="gate" aria-hidden="true">
+    <svg viewBox="0 0 100 100" class="gate__ring">
+      <circle cx="50" cy="50" r="49" class="gate__track" />
+      <circle cx="50" cy="50" r="49" class="gate__fill" id="gate-fill" pathLength="1" />
+    </svg>
+    <div class="mono gate__label" id="gate-label">[ keep scrolling ]</div>
+  </div>
+
+  <!-- Works overlay -->
+  <section class="works" id="works" aria-hidden="true" aria-label="Works">
+    <div class="works__media" id="works-media"></div>
+    <button class="works__close random-hover" id="works-close">Close</button>
+    <div class="works__body">
+      <div class="works__count mono dim" id="works-count">01 / 04</div>
+      <h2 class="works__title random-hover" id="works-title">Project</h2>
+      <p class="works__meta mono dim" id="works-meta"></p>
+      <p class="works__skills mono dim" id="works-skills"></p>
+      <div class="works__actions">
+        <button class="random-hover" id="works-prev">(Prev)</button>
+        <a class="random-hover" id="works-link" href="#" target="_blank" rel="noopener">(Visit project)</a>
+        <button class="random-hover" id="works-next">(Next)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Persistent HUD -->
+  <div class="progress" aria-hidden="true"><div class="progress__fill" id="progress-fill"></div></div>
+  <div class="hud-bottom">
+    <button class="audio-btn random-hover" id="audio-btn" aria-label="Toggle sound" aria-pressed="false">
+      <span></span><span></span><span></span><span></span>
+    </button>
+    <p class="copyright mono">
+      <span id="fps">-- FPS</span> /// <span id="year"></span> © Tulio Neivar. All 3D scenes and code built from scratch.
+    </p>
+  </div>
+
+  <div class="cursor" id="cursor" aria-hidden="true"><div class="cursor__dot"></div></div>
+
+</body>
+</html>
