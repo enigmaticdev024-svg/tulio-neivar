@@ -68,10 +68,12 @@ export function renderScenes(root) {
   <footer class="scene scene--footer" data-scene="5">
     <ul class="footer__links">
       ${links
-        .map(
-          (l) =>
-            `<li><a class="random-hover" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`,
-        )
+        .map((l) => {
+          const detail = l.detail ? `<span class="footer__detail mono dim">${esc(l.detail)}</span>` : '';
+          return l.copy
+            ? `<li><button class="random-hover" data-copy="${esc(l.copy)}"><span>${esc(l.label)}</span>${detail}</button></li>`
+            : `<li><a class="random-hover" href="${esc(l.href)}" target="_blank" rel="noopener"><span>${esc(l.label)}</span>${detail}</a></li>`;
+        })
         .join('')}
     </ul>
     <p class="mono dim">

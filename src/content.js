@@ -98,11 +98,10 @@ export const projects = [
   },
 ];
 
-// Contact links shown in the footer scene. TODO: replace hrefs.
+// Contact links shown in the footer scene.
+// `href` → normal link. `copy` → clicking copies the value to the clipboard
+// (Discord has no public profile URL for a username).
 export const links = [
-  { label: 'Email', href: 'mailto:hello@example.com' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
-  { label: 'GitHub', href: 'https://github.com/' },
-  { label: 'Instagram', href: 'https://www.instagram.com/' },
-  { label: 'X.com', href: 'https://x.com/' },
+  { label: 'Email', detail: 'neivartulio@gmail.com', href: 'mailto:neivartulio@gmail.com' },
+  { label: 'Discord', detail: 'enigmatic165', copy: 'enigmatic165' },
 ];

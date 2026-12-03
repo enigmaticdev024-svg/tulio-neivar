@@ -10,7 +10,7 @@ import { ringsStation } from './scenes/s4-rings.js';
 import { footerStation } from './scenes/s5-footer.js';
 import { renderScenes } from './ui/render.js';
 import { runLoader } from './ui/loader.js';
-import { createSceneText, initScrambleHover } from './ui/textfx.js';
+import { createSceneText, initScrambleHover, scrambleTo } from './ui/textfx.js';
 import { initCursor } from './ui/cursor.js';
 import { createWorks } from './ui/works.js';
 import { createManifestoGate } from './ui/manifestoGate.js';
@@ -80,6 +80,24 @@ document.getElementById('nav-manifesto').addEventListener('click', jump(SCENE.ma
 document.getElementById('nav-contact').addEventListener('click', jump(SCENE.footer));
 document.getElementById('nav-works').addEventListener('click', () => (works.isOpen ? works.close() : works.open()));
 sceneEls[SCENE.works].querySelector('[data-open-works]')?.addEventListener('click', () => works.open());
+
+// Copy-to-clipboard contacts (e.g. Discord username)
+document.querySelectorAll('[data-copy]').forEach((btn) => {
+  const label = btn.querySelector('span');
+  const original = label.textContent;
+  let timer = 0;
+  btn.addEventListener('click', async () => {
+    let msg = 'Copied!';
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copy);
+    } catch {
+      msg = btn.dataset.copy; // clipboard blocked: at least show the username
+    }
+    scrambleTo(label, msg, 0.3);
+    clearTimeout(timer);
+    timer = setTimeout(() => scrambleTo(label, original, 0.3), 1600);
+  });
+});
 
 /* ── Intro ── */
 gsap.set('#nav', { autoAlpha: 1 });

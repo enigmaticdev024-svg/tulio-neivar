@@ -104,8 +104,8 @@ export function createSceneText(sceneEls) {
 function scramble(el, duration = 0.45) {
   const original = el.dataset.text ?? (el.dataset.text = el.textContent);
   const state = { p: 0 };
-  gsap.killTweensOf(state);
-  return gsap.to(state, {
+  el._scramble?.kill(); // a new scramble always wins over one in progress
+  return (el._scramble = gsap.to(state, {
     p: 1,
     duration,
     ease: 'none',
@@ -119,7 +119,7 @@ function scramble(el, duration = 0.45) {
       el.textContent = out;
     },
     onComplete: () => (el.textContent = original),
-  });
+  }));
 }
 
 /** Text-scramble on hover for every `.random-hover` (delegated, so new nodes work too). */
